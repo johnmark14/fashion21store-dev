@@ -16,38 +16,33 @@
 
   .testimonials__card {
     height: 100%;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+  }
+
+  .testimonials__card:hover {
+    transform: translateY(-0.6rem);
+    box-shadow: 0 2.4rem 3.6rem -2rem rgba(var(--color-shadow), 0.45);
   }
 
   .testimonials__card .card__content {
     display: flex;
     flex-direction: column;
-    gap: 1.2rem;
-  }
-
-  .testimonials__icon {
-    display: block;
-    width: 2.4rem;
-    height: 2.4rem;
-    opacity: 0.35;
-  }
-
-  .testimonials__quote {
-    margin: 0;
-    flex-grow: 1;
-  }
-
-  .testimonials__author {
-    display: flex;
     align-items: center;
-    gap: 1rem;
+    text-align: center;
+    gap: 0.5rem;
+    padding: 2.4rem 1.8rem 2rem;
   }
 
   .testimonials__avatar {
+    width: 7.2rem;
+    height: 7.2rem;
     border-radius: 50%;
     overflow: hidden;
-    width: 4.4rem;
-    height: 4.4rem;
-    flex-shrink: 0;
+    margin-bottom: 0.8rem;
+    box-shadow:
+      0 0 0 0.3rem rgb(var(--color-background)),
+      0 0 0 0.4rem rgba(var(--color-foreground), 0.12),
+      0 0.8rem 1.6rem -0.4rem rgba(var(--color-shadow), 0.35);
   }
 
   .testimonials__avatar img,
@@ -61,15 +56,35 @@
     display: block;
     margin: 0;
     font-style: normal;
+    font-size: 1.5rem;
   }
 
   .testimonials__author-title {
+    margin: 0 0 0.2rem;
+    color: rgba(var(--color-foreground), 0.6);
+  }
+
+  .testimonials__icon {
+    display: block;
+    width: 2.6rem;
+    height: 2.6rem;
+    color: rgba(var(--color-foreground), 0.22);
+    margin: 0.4rem 0 -0.2rem;
+  }
+
+  .testimonials__quote {
     margin: 0;
-    color: rgba(var(--color-foreground), 0.7);
+    flex-grow: 1;
+    font-family: var(--font-heading-family);
+    font-style: var(--font-heading-style);
+    font-size: 1.8rem;
+    line-height: 1.45;
+    border-left: none;
+    padding-left: 0;
   }
 
   .testimonials__product-link {
-    margin-top: -0.4rem;
+    margin-top: 0.6rem;
   }
 {%- endstyle -%}
 
@@ -119,9 +134,26 @@
             >
               <div class="card card--card content-container color-{{ section.settings.card_color_scheme }} gradient testimonials__card">
                 <div class="card__content">
-                  <span class="testimonials__icon" aria-hidden="true">
-                    {{ 'icon-quote.svg' | inline_asset_content }}
-                  </span>
+                  <div class="testimonials__avatar">
+                    {%- if block.settings.avatar != blank -%}
+                      {{
+                        block.settings.avatar
+                        | image_url: width: 144
+                        | image_tag: width: 72, height: 72, loading: 'lazy'
+                      }}
+                    {%- else -%}
+                      {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                    {%- endif -%}
+                  </div>
+
+                  {%- if block.settings.author != blank -%}
+                    <cite class="testimonials__author-name caption-with-letter-spacing">
+                      {{- block.settings.author -}}
+                    </cite>
+                  {%- endif -%}
+                  {%- if block.settings.author_title != blank -%}
+                    <p class="testimonials__author-title caption">{{ block.settings.author_title }}</p>
+                  {%- endif -%}
 
                   {%- if section.settings.show_rating and block.settings.rating > 0 -%}
                     {%- liquid
@@ -146,37 +178,27 @@
                     </div>
                   {%- endif -%}
 
+                  <span class="testimonials__icon" aria-hidden="true">
+                    {{ 'icon-quote.svg' | inline_asset_content }}
+                  </span>
+
                   {%- if block.settings.quote != blank -%}
                     <blockquote class="testimonials__quote rte">{{ block.settings.quote }}</blockquote>
                   {%- endif -%}
 
-                  <div class="testimonials__author">
-                    <div class="testimonials__avatar">
-                      {%- if block.settings.avatar != blank -%}
-                        {{
-                          block.settings.avatar
-                          | image_url: width: 88
-                          | image_tag: width: 44, height: 44, loading: 'lazy'
-                        }}
-                      {%- else -%}
-                        {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
-                      {%- endif -%}
-                    </div>
-                    <div>
-                      {%- if block.settings.author != blank -%}
-                        <cite class="testimonials__author-name caption-with-letter-spacing">
-                          {{- block.settings.author -}}
-                        </cite>
-                      {%- endif -%}
-                      {%- if block.settings.author_title != blank -%}
-                        <p class="testimonials__author-title caption">{{ block.settings.author_title }}</p>
-                      {%- endif -%}
-                    </div>
-                  </div>
-
-                  {%- if block.settings.product != blank -%}
+                  {%- if block.settings.button_label != blank -%}
+                    <a
+                      href="{{ block.settings.button_link }}"
+                      class="link animate-arrow testimonials__product-link"
+                    >
+                      {{- block.settings.button_label -}}
+                      <span class="svg-wrapper"
+                        ><span class="icon-wrap">{{ 'icon-arrow.svg' | inline_asset_content }}</span></span
+                      >
+                    </a>
+                  {%- elsif block.settings.product != blank -%}
                     <a href="{{ block.settings.product.url }}" class="link animate-arrow testimonials__product-link">
-                      Shop this product
+                      {{- 'products.product.view_full_details' | t -}}
                       <span class="svg-wrapper"
                         ><span class="icon-wrap">{{ 'icon-arrow.svg' | inline_asset_content }}</span></span
                       >
@@ -221,7 +243,7 @@
 
 {% schema %}
 {
-  "name": "Reviews",
+  "name": "Home: Reviews",
   "tag": "section",
   "class": "section",
   "disabled_on": {
@@ -376,14 +398,26 @@
           "type": "product",
           "id": "product",
           "label": "Linked product",
-          "info": "Optional. Shows a link to this product below the review"
+          "info": "Optional. Used to link the button below, if no button link is set"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button text",
+          "info": "Leave blank to hide the button"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link",
+          "info": "If left blank and a product is linked above, the button links to that product"
         }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Reviews",
+      "name": "Home: Reviews",
       "blocks": [
         {
           "type": "review",
@@ -391,7 +425,9 @@
             "rating": 5,
             "quote": "<p>The fit is perfect and the fabric feels amazing. My new favorite store!</p>",
             "author": "Jamie L.",
-            "author_title": "Verified Buyer"
+            "author_title": "Verified Buyer",
+            "button_label": "Shop this look",
+            "button_link": "/collections/all"
           }
         },
         {

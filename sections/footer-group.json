@@ -12,7 +12,7 @@
   "type": "footer",
   "sections": {
     "footer": {
-      "type": "footer",
+      "type": "custom-homepage-footer",
       "blocks": {
         "link_list_1": {
           "type": "link_list",

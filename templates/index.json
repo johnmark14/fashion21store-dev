@@ -10,7 +10,7 @@
 {
   "sections": {
     "image_banner": {
-      "type": "image-banner",
+      "type": "custom-homepage-hero",
       "blocks": {
         "heading": {
           "type": "heading",
@@ -57,7 +57,7 @@
       }
     },
     "multicolumn_benefits": {
-      "type": "multicolumn",
+      "type": "custom-homepage-benefits",
       "blocks": {
         "benefit_1": {
           "type": "column",
@@ -115,7 +115,7 @@
       }
     },
     "featured_collection": {
-      "type": "featured-collection",
+      "type": "custom-homepage-featured-products",
       "settings": {
         "collection": "all",
         "products_to_show": 8,
@@ -143,7 +143,7 @@
       }
     },
     "collection_list": {
-      "type": "collection-list",
+      "type": "custom-homepage-collections",
       "blocks": {
         "featured_collection_1": {
           "type": "featured_collection",
@@ -181,7 +181,9 @@
             "rating": 5,
             "quote": "<p>The fit is perfect and the fabric feels amazing. My new favorite store!</p>",
             "author": "Jamie L.",
-            "author_title": "Verified Buyer"
+            "author_title": "Verified Buyer",
+            "button_label": "Shop this look",
+            "button_link": "/collections/all"
           }
         },
         "review_2": {
