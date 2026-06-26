@@ -44,7 +44,8 @@
         "button"
       ],
       "settings": {
-        "image_overlay_opacity": 40,
+        "image": "shopify://shop_images/Generated_Image_June_26_2026_-_7_56PM.jpg",
+        "image_overlay_opacity": 10,
         "image_height": "large",
         "image_behavior": "none",
         "desktop_content_position": "bottom-center",
@@ -53,7 +54,7 @@
         "color_scheme": "scheme-3",
         "stack_images_on_mobile": false,
         "mobile_content_alignment": "center",
-        "show_text_below": false
+        "show_text_below": true
       }
     },
     "multicolumn_benefits": {
@@ -90,7 +91,11 @@
           }
         }
       },
-      "block_order": ["benefit_1", "benefit_2", "benefit_3"],
+      "block_order": [
+        "benefit_1",
+        "benefit_2",
+        "benefit_3"
+      ],
       "settings": {
         "title": "Why shop with us",
         "heading_size": "h1",
@@ -120,7 +125,7 @@
         "collection": "all",
         "products_to_show": 8,
         "title": "Featured products",
-        "heading_size": "h2",
+        "heading_size": "h1",
         "description": "",
         "show_description": false,
         "description_style": "body",
@@ -147,18 +152,28 @@
       "blocks": {
         "featured_collection_1": {
           "type": "featured_collection",
-          "settings": { "collection": "" }
+          "settings": {
+            "collection": "mens"
+          }
         },
         "featured_collection_2": {
           "type": "featured_collection",
-          "settings": { "collection": "" }
+          "settings": {
+            "collection": "mens-shirts-1"
+          }
         },
         "featured_collection_3": {
           "type": "featured_collection",
-          "settings": { "collection": "" }
+          "settings": {
+            "collection": "womens-dresses"
+          }
         }
       },
-      "block_order": ["featured_collection_1", "featured_collection_2", "featured_collection_3"],
+      "block_order": [
+        "featured_collection_1",
+        "featured_collection_2",
+        "featured_collection_3"
+      ],
       "settings": {
         "title": "Shop by collection",
         "heading_size": "h1",
@@ -182,6 +197,8 @@
             "quote": "<p>The fit is perfect and the fabric feels amazing. My new favorite store!</p>",
             "author": "Jamie L.",
             "author_title": "Verified Buyer",
+            "avatar": "shopify://shop_images/a-female-person-avatar-image.png",
+            "product": "",
             "button_label": "Shop this look",
             "button_link": "/collections/all"
           }
@@ -192,7 +209,11 @@
             "rating": 4.5,
             "quote": "<p>Fast shipping and the quality exceeded what I expected for the price.</p>",
             "author": "Morgan T.",
-            "author_title": "Verified Buyer"
+            "author_title": "Verified Buyer",
+            "avatar": "shopify://shop_images/a-male-person-avatar.png",
+            "product": "",
+            "button_label": "",
+            "button_link": ""
           }
         },
         "review_3": {
@@ -201,14 +222,23 @@
             "rating": 5,
             "quote": "<p>Customer service was so helpful with my exchange. Highly recommend!</p>",
             "author": "Alex R.",
-            "author_title": "Verified Buyer"
+            "author_title": "Verified Buyer",
+            "avatar": "shopify://shop_images/a-male-professional-person-avatar.png",
+            "product": "",
+            "button_label": "",
+            "button_link": ""
           }
         }
       },
-      "block_order": ["review_1", "review_2", "review_3"],
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3"
+      ],
       "settings": {
         "title": "What our customers say",
         "heading_size": "h1",
+        "subheading": "",
         "columns_desktop": 3,
         "enable_desktop_slider": false,
         "color_scheme": "scheme-1",
