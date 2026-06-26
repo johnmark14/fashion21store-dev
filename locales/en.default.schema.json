@@ -2571,7 +2571,12 @@
           "name": "Column",
           "settings": {
             "image": {
-              "label": "Image"
+              "label": "Image",
+              "info": "Used instead of icon, if both are set"
+            },
+            "icon": {
+              "label": "Icon",
+              "info": "Shown if no image is set"
             },
             "title": {
               "label": "Heading",

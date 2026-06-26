@@ -13,6 +13,30 @@
   "sections": {
     "footer": {
       "type": "footer",
+      "blocks": {
+        "link_list_1": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Quick links",
+            "menu": "main-menu"
+          }
+        },
+        "link_list_2": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Customer care",
+            "menu": "footer"
+          }
+        },
+        "contact_text": {
+          "type": "text",
+          "settings": {
+            "heading": "Contact us",
+            "subtext": "<p>123 Fashion Ave, Suite 100<br>support@fashion21store.com<br>+1 (555) 123-4567</p>"
+          }
+        }
+      },
+      "block_order": ["link_list_1", "link_list_2", "contact_text"],
       "settings": {
         "color_scheme": "scheme-1",
         "newsletter_enable": true,
