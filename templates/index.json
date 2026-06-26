@@ -10,7 +10,7 @@
 {
   "sections": {
     "image_banner": {
-      "type": "image-banner",
+      "type": "custom-homepage-hero",
       "blocks": {
         "heading": {
           "type": "heading",
@@ -19,24 +19,33 @@
             "heading_size": "h0"
           }
         },
+        "subheading": {
+          "type": "text",
+          "settings": {
+            "text": "New arrivals dropping weekly — find your next favorite outfit.",
+            "text_style": "subtitle"
+          }
+        },
         "button": {
           "type": "buttons",
           "settings": {
             "button_label_1": "Shop all",
             "button_link_1": "shopify://collections/all",
             "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
+            "button_label_2": "Browse collections",
+            "button_link_2": "/collections",
             "button_style_secondary_2": false
           }
         }
       },
       "block_order": [
         "heading",
+        "subheading",
         "button"
       ],
       "settings": {
-        "image_overlay_opacity": 40,
+        "image": "shopify://shop_images/Generated_Image_June_26_2026_-_7_56PM.jpg",
+        "image_overlay_opacity": 10,
         "image_height": "large",
         "image_behavior": "none",
         "desktop_content_position": "bottom-center",
@@ -45,7 +54,63 @@
         "color_scheme": "scheme-3",
         "stack_images_on_mobile": false,
         "mobile_content_alignment": "center",
-        "show_text_below": false
+        "show_text_below": true
+      }
+    },
+    "multicolumn_benefits": {
+      "type": "custom-homepage-benefits",
+      "blocks": {
+        "benefit_1": {
+          "type": "column",
+          "settings": {
+            "icon": "truck",
+            "title": "Free Shipping",
+            "text": "<p>Enjoy free shipping on every order, no minimum required.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "benefit_2": {
+          "type": "column",
+          "settings": {
+            "icon": "lock",
+            "title": "Secure Checkout",
+            "text": "<p>Your payment information is always protected.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "benefit_3": {
+          "type": "column",
+          "settings": {
+            "icon": "return",
+            "title": "Easy Returns",
+            "text": "<p>Not the right fit? Return it within 30 days, hassle-free.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "benefit_1",
+        "benefit_2",
+        "benefit_3"
+      ],
+      "settings": {
+        "title": "Why shop with us",
+        "heading_size": "h1",
+        "image_width": "third",
+        "image_ratio": "circle",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 3,
+        "column_alignment": "center",
+        "background_style": "none",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
       }
     },
     "17309523255615a9a0": {
@@ -55,12 +120,12 @@
       }
     },
     "featured_collection": {
-      "type": "featured-collection",
+      "type": "custom-homepage-featured-products",
       "settings": {
         "collection": "all",
         "products_to_show": 8,
         "title": "Featured products",
-        "heading_size": "h2",
+        "heading_size": "h1",
         "description": "",
         "show_description": false,
         "description_style": "body",
@@ -81,11 +146,117 @@
         "padding_top": 44,
         "padding_bottom": 36
       }
+    },
+    "collection_list": {
+      "type": "custom-homepage-collections",
+      "blocks": {
+        "featured_collection_1": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "mens"
+          }
+        },
+        "featured_collection_2": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "mens-shirts-1"
+          }
+        },
+        "featured_collection_3": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "womens-dresses"
+          }
+        }
+      },
+      "block_order": [
+        "featured_collection_1",
+        "featured_collection_2",
+        "featured_collection_3"
+      ],
+      "settings": {
+        "title": "Shop by collection",
+        "heading_size": "h1",
+        "image_ratio": "square",
+        "columns_desktop": 3,
+        "color_scheme": "scheme-1",
+        "show_view_all": true,
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "custom_homepage_reviews": {
+      "type": "custom-homepage-reviews",
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "quote": "<p>The fit is perfect and the fabric feels amazing. My new favorite store!</p>",
+            "author": "Jamie L.",
+            "author_title": "Verified Buyer",
+            "avatar": "shopify://shop_images/a-female-person-avatar-image.png",
+            "product": "",
+            "button_label": "Shop this look",
+            "button_link": "/collections/all"
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "rating": 4.5,
+            "quote": "<p>Fast shipping and the quality exceeded what I expected for the price.</p>",
+            "author": "Morgan T.",
+            "author_title": "Verified Buyer",
+            "avatar": "shopify://shop_images/a-male-person-avatar.png",
+            "product": "",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "quote": "<p>Customer service was so helpful with my exchange. Highly recommend!</p>",
+            "author": "Alex R.",
+            "author_title": "Verified Buyer",
+            "avatar": "shopify://shop_images/a-male-professional-person-avatar.png",
+            "product": "",
+            "button_label": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3"
+      ],
+      "settings": {
+        "title": "What our customers say",
+        "heading_size": "h1",
+        "subheading": "",
+        "columns_desktop": 3,
+        "enable_desktop_slider": false,
+        "color_scheme": "scheme-1",
+        "card_color_scheme": "scheme-2",
+        "show_rating": true,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
     }
   },
   "order": [
     "image_banner",
+    "multicolumn_benefits",
     "17309523255615a9a0",
-    "featured_collection"
+    "featured_collection",
+    "collection_list",
+    "custom_homepage_reviews"
   ]
 }
