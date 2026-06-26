@@ -1,0 +1,79 @@
+<!-- <styles> -->
+{% render 'app-styles-video-thumbnail', block: block %}
+{% render 'app-styles-popup-story-mode', block: block %}
+<app-stories>
+  <div class="app-product-stories-container">
+    <div class="app-product-stories-inner-container">
+      <div class="app-product-stories-heading">Product stories</div>
+      <div class="app-product-stories-video-layout-container">
+        <div class="app-product-stories-video-layout-inner-container">
+          <ul>
+            {% for video in product.metafields.custom.product_video_showcase.value %}
+              {% if forloop.first %}
+                <li>
+                  <div class="app-video-container">
+                    <div class="app-video-inner-container">
+                      <video muted playsinline autoplay loop class="app-playing-thumbnail">
+                        <source
+                          src="{{ video.sources[1].url }}"
+                          type="video/mp4"
+                        >
+                      </video>
+                      {% if block.settings.stories_shape == 'circle' %}
+                        <svg class="animate" width="100" height="100" viewbox="0 0 100 100">
+                          <circle cx="50" cy="50" r="40"/>
+                        </svg>
+                      {% endif %}
+                      {% if block.settings.stories_shape == "box" %}
+                          <div class="app-video-box-border"></div>
+                      {% endif %}
+                    </div>
+                  </div>
+                  <ul class="app-hidden-video-list">
+                    {% for video in product.metafields.custom.product_video_showcase.value %}
+                      <li data-video-group-list="{{ video.sources[1].url }}" data-alt-text="{{ video.alt }}"></li>
+                    {% endfor %}
+                  </ul>
+                </li>
+              {% endif %}
+            {% endfor %}
+            {% for video in product.metafields.custom.product_video_showcase_1.value %}
+              {% if forloop.first %}
+                <li>
+                  <div class="app-video-container">
+                    <div class="app-video-inner-container">
+                      <video muted playsinline loop class="app-playing-thumbnail">
+                        <source
+                          src="{{ video.sources[1].url }}"
+                          type="video/mp4"
+                        >
+                      </video>
+                      {% if block.settings.stories_shape == 'circle' %}
+                        <svg width="100" height="100" viewbox="0 0 100 100">
+                          <circle cx="50" cy="50" r="40"/>
+                        </svg>
+                      {% endif %}
+                      {% if block.settings.stories_shape == "box" %}
+                          <div class="app-video-box-border"></div>
+                      {% endif %}
+                    </div>
+                  </div>
+                  <ul class="app-hidden-video-list">
+                    {% for video in product.metafields.custom.product_video_showcase_1.value %}
+                      <li data-video-group-list="{{ video.sources[1].url }}" data-alt-text="{{ video.alt }}"></li>
+                    {% endfor %}
+                  </ul>
+                </li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- popups -->
+  {% render 'app-popup-story-mode' %}
+</app-stories>
+
+
+{% render 'app-product-stories-script' %}

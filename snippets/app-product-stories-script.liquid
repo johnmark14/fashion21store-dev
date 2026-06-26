@@ -1,0 +1,362 @@
+<script>
+  // TODO: add function to clone the clicked item li video
+
+  class AppStories extends HTMLElement {
+    constructor() {
+      super();
+
+      this.isDragging = false;
+      this.isHolding = false;
+      this.holdTimeout = null;
+      this.startX = 0;
+      this.scrollLeft = 0;
+      this.currentVideoIndex = 0;
+      this.videoLists = [];
+      this.videoElementLists = [];
+      this.isMuted = false;
+
+      // custom event handlers
+      this.addEventListener('appstories:closepopup', () => this._videoCleanup());
+    }
+
+    connectedCallback() {
+      this.initializeElements();
+      this.attachThumbnailEvents();
+      this.attachPopupEvents();
+    }
+
+    initializeElements() {
+      // initialize elements
+      this.thumbnailContainer = this.querySelector('.app-product-stories-video-layout-inner-container ul');
+      this.popupContainer = this.querySelector('.app-popup-container');
+
+      this.popupVideoText = this.popupContainer.querySelector('.app-popup-video-alt-text');
+
+      // append popup to body
+      document.body.appendChild(this.popupContainer);
+    }
+
+    attachThumbnailEvents() {
+      this.thumbnailContainer.addEventListener('mousedown', (event) => this._onMouseDown(event));
+      this.thumbnailContainer.addEventListener('mouseleave', (event) => this._onMouseLeave(event));
+      this.thumbnailContainer.addEventListener('mouseup', (event) => this._onMouseUp(event));
+      this.thumbnailContainer.addEventListener('mousemove', (event) => this._onMouseMove(event));
+    }
+
+    attachPopupEvents() {
+      const popupOverlay = this.popupContainer.querySelector('.app-popup-backdrop-overlay');
+      const popupCloseBtn = this.popupContainer.querySelector('.app-popup-action');
+      const popupVideoAudioMuteBtn = this.popupContainer.querySelector('.app-popup-audio-control');
+      const videoNextBtn = this.popupContainer.querySelector('.app-popup-nav-next');
+      const videoPrevBtn = this.popupContainer.querySelector('.app-popup-nav-prev');
+
+      popupOverlay.addEventListener('click', (e) => this._onClosePopup(e));
+      popupCloseBtn.addEventListener('click', (e) => this._onClosePopup(e));
+      popupVideoAudioMuteBtn.addEventListener('click', (e) => this._onMuteVideo(e));
+      videoPrevBtn.addEventListener('click', (e) => this._onVideoPrev(e));
+      videoNextBtn.addEventListener('click', (e) => this._onVideoNext(e));
+    }
+
+    _onMouseDown(event) {
+      this.holdTimeout = setTimeout(() => {
+        console.log('holding');
+        this.isHolding = true;
+        this.thumbnailContainer.classList.add('holding');
+      }, 150);
+
+      this.startX = event.pageX - this.thumbnailContainer.offsetLeft;
+      this.scrollLeft = this.thumbnailContainer.scrollLeft;
+    }
+
+    _onMouseUp(event) {
+      clearTimeout(this.holdTimeout);
+
+      if (this.isHolding) {
+        this.thumbnailContainer.classList.remove('holding');
+      }
+
+      if (!this.isDragging && !this.isHolding) {
+        const clickedItem = event.target.closest('li');
+        if (clickedItem) {
+          this._handleThumbnailClick(clickedItem);
+        }
+      }
+
+      this._resetDraggingState();
+    }
+
+    _onMouseMove(event) {
+      if (this.isHolding) {
+        this.isDragging = true;
+        this.thumbnailContainer.classList.add('dragging');
+        event.preventDefault();
+
+        const x = event.pageX - this.thumbnailContainer.offsetLeft;
+        const walk = (x - this.startX) * 3;
+        this.thumbnailContainer.scrollLeft = this.scrollLeft - walk;
+      }
+    }
+
+    _onMouseLeave(event) {
+      clearTimeout(this.holdTimeout);
+      this._resetDraggingState();
+    }
+
+    _onClosePopup(event) {
+      this.popupContainer.style.display = 'none';
+      document.body.style.overflow = 'auto';
+
+      // dispatch custom event appstories:closepopup
+      this.dispatchEvent(
+        new CustomEvent('appstories:closepopup', {
+          bubbles: true,
+          composed: true,
+        })
+      );
+    }
+
+    _onMuteVideo(event) {
+      // check if app-popup-action has is-active class if true mute all otherwise if app-popup-action--muted has is-active class unmute all
+
+      // remove active class from all audio controls
+      this.popupContainer.querySelectorAll('.app-popup-action-icon').forEach((svg) => {
+        svg.classList.remove('is-active');
+      });
+
+      if (this.isMuted) {
+        this.popupContainer.querySelectorAll('.app-popup-video-item-container video').forEach((video) => {
+          video.muted = false;
+        });
+
+        // change audio icon
+        this.popupContainer.querySelector('.app-popup-action--unmute').classList.add('is-active');
+
+        this.isMuted = false;
+      } else {
+        this.popupContainer.querySelectorAll('.app-popup-video-item-container video').forEach((video) => {
+          video.muted = true;
+        });
+
+        // change audio icon
+        this.popupContainer.querySelector('.app-popup-action--muted').classList.add('is-active');
+
+        this.isMuted = true;
+      }
+    }
+
+    // Video Events
+    _onVideoEnded(index) {
+      if (index < this.videoLists.length - 1) {
+        // Play the next video
+        this.currentVideoIndex = index + 1;
+      } else {
+        // Loop back to the first video when the last video ends
+        this.currentVideoIndex = 0;
+      }
+
+      this._switchVideo();
+    }
+
+    _onVideoPrev(e) {
+      e.preventDefault();
+
+      console.log('initialize: ', this.currentVideoIndex);
+      if (this.currentVideoIndex > 0) {
+        this.currentVideoIndex--;
+      } else {
+        this.currentVideoIndex = this.videoElementLists.length - 1;
+      }
+
+      console.log(this.currentVideoIndex);
+
+      this._switchVideo();
+    }
+
+    _onVideoNext(e) {
+      e.preventDefault();
+
+      if (this.currentVideoIndex < this.videoElementLists.length - 1) {
+        this.currentVideoIndex++;
+      } else {
+        this.currentVideoIndex = 0;
+      }
+
+      this._switchVideo();
+    }
+
+    _onProgressbarUpdate(index, video, progressSegments) {
+      const progress = (video.currentTime / video.duration) * 100 || 0;
+
+      // update the corresponding progress segment
+      const progressFill = progressSegments[index];
+      if (progressFill) {
+        progressFill.style.transform = `translateX(${progress - 100}%)`;
+      }
+    }
+
+    _onVideoPausePlay(e) {
+      const video = e.target;
+
+      if (video.paused) {
+        video.play();
+      } else {
+        video.pause();
+      }
+    }
+
+    _handleThumbnailClick(clickedItem) {
+      // get the video to be cloned
+      const videoEl = clickedItem.querySelector('video');
+      const clonedVideo = videoEl.cloneNode(true);
+
+      // set autoplay if not set
+      if (!clonedVideo.hasAttribute('autoplay')) {
+        clonedVideo.setAttribute('autoplay', '');
+      }
+
+      // create a video container
+      const container = this._createVideoContainer(clonedVideo);
+
+      this.popupContainer.querySelector('.app-popup-video-container').appendChild(container);
+
+      this.videoLists = clickedItem.querySelectorAll('.app-hidden-video-list li');
+
+      // create progress segments
+      this._createProgressSegments(this.videoLists);
+
+      Array.from(this.videoLists).forEach((video, index) => {
+        // skip first video since it's already cloned
+        if (index === 0) return;
+
+        const videoEl = document.createElement('video');
+        videoEl.src = video.getAttribute('data-video-group-list');
+        videoEl.alt = video.getAttribute('data-alt-text');
+        videoEl.setAttribute('playsinline', '');
+
+        this.videoElementLists.push(videoEl);
+
+        const videoItemContainer = this._createVideoContainer(videoEl);
+
+        videoItemContainer.classList.add('app-popup-video-item-container--hidden');
+
+        this.popupContainer.querySelector('.app-popup-video-container').appendChild(videoItemContainer);
+      });
+
+      // add cloned video to the video list
+      this.videoElementLists.unshift(clonedVideo);
+
+      // attach video events
+      Array.from(this.videoElementLists).forEach((video, index) => {
+        video.addEventListener('ended', () => this._onVideoEnded(index));
+        video.addEventListener('click', (e) => this._onVideoPausePlay(e))
+      });
+
+      // handle video progress update
+      this._handleVideoProgressUpdate();
+
+      // set initial video alt text
+      this.popupVideoText.innerHTML = this.videoLists[0].getAttribute('data-alt-text');
+
+      // add delay to let video be loaded first
+      setTimeout(() => {
+        this.popupContainer.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+      }, 300);
+    }
+
+    _handleVideoProgressUpdate() {
+      const progressSegments = this.popupContainer.querySelectorAll(
+        '.app-video-progress-segment .app-video-progress-fill'
+      );
+
+      // add event listeners to each video to update the progress bar
+      Array.from(this.videoElementLists).forEach((video, index) => {
+        video.addEventListener('timeupdate', () => this._onProgressbarUpdate(index, video, progressSegments));
+      });
+    }
+
+    _switchVideo() {
+      // Hide the current video and show the next one
+      this.videoElementLists.forEach((video, index) => {
+        const videoContainer = video.closest('.app-popup-video-item-container');
+        if (index === this.currentVideoIndex) {
+          videoContainer.classList.remove('app-popup-video-item-container--hidden');
+          // set video alt text
+          this.popupVideoText.innerHTML = this.videoLists[index].getAttribute('data-alt-text');
+          video.play();
+        } else {
+          videoContainer.classList.add('app-popup-video-item-container--hidden');
+          video.pause();
+        }
+      });
+    }
+
+    _createProgressSegments(videoLists) {
+      const progressSegmentContainer = this.popupContainer.querySelector('.app-popup-video-progress');
+
+      // remove all existing progress segments
+      const progressSegments = progressSegmentContainer.querySelectorAll('.app-video-progress-segment');
+      progressSegments.forEach((segment) => {
+        segment.remove();
+      });
+
+      // loop through the video list array and create segments
+      Array.from(videoLists).forEach((video, index) => {
+        // create segment container
+        const segment = document.createElement('div');
+        segment.classList.add('app-video-progress-segment');
+
+        // Create the progress fill
+        const progressFill = document.createElement('div');
+        progressFill.classList.add('app-video-progress-fill');
+
+        // append progress fill to segment
+        segment.appendChild(progressFill);
+
+        // append segment to progress container
+        progressSegmentContainer.appendChild(segment);
+      });
+    }
+
+    _resetDraggingState() {
+      this.isDragging = false;
+      this.isHolding = false;
+      this.thumbnailContainer.classList.remove('dragging', 'holding');
+    }
+
+    _videoCleanup() {
+      // reset currrent video index
+      this.currentVideoIndex = 0;
+      this.videoElementLists = [];
+      this.videoLists = [];
+      this.isMuted = false;
+      // remove active class from all audio controls
+      this.popupContainer.querySelectorAll('.app-popup-action-icon').forEach((svg) => {
+        svg.classList.remove('is-active');
+      });
+
+      this.popupContainer.querySelector('.app-popup-action--unmute').classList.add('is-active');
+
+      // remove all video elements
+      this.popupContainer.querySelectorAll('.app-popup-video-item-container').forEach((videoContainer) => {
+        videoContainer.remove();
+      });
+    }
+
+    _createVideoContainer(videoEl) {
+      const videoContainer = document.createElement('div');
+      videoContainer.classList.add('app-popup-video-item-container');
+
+      // remove unused attributes
+      videoEl.removeAttribute('loop');
+      videoEl.muted = false;
+
+      // append video to container
+      videoContainer.appendChild(videoEl);
+
+      return videoContainer;
+    }
+  }
+
+  customElements.define('app-stories', AppStories);
+</script>
